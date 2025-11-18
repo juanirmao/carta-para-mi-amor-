@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Carta que se abre — Te amo</title>
+  <style>
+    :root{--bg1:#ffb6c1;--bg2:#ffd1dc;--card:#ffffffaa;--accent:#ff7171}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+    body{
+      display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,var(--bg1),var(--bg2));
+      padding:2rem;color:#222;
+    }
+
+    .stage{width:min(680px,94vw);max-width:900px;display:grid;place-items:center}
+
+    .envelope{
+      width:100%;max-width:640px;height:360px;position:relative;perspective:1400px;cursor:pointer;
+    }
+
+    .card-back{
+      position:absolute;inset:0;border-radius:14px;background:linear-gradient(180deg,#fff,#fffaf0);box-shadow:0 10px 30px rgba(0,0,0,0.18);overflow:hidden;padding:1.6rem;
+      transform-style:preserve-3d;transition:transform 700ms cubic-bezier(.2,.9,.2,1);
+    }
+
+    .flap{
+      position:absolute;left:0;right:0;top:0;height:55%;border-top-left-radius:14px;border-top-right-radius:14px;background:linear-gradient(180deg,#ffdce0,#ffc2c7);box-shadow:inset 0 -6px 18px rgba(0,0,0,0.06);
+      transform-origin:top center;transform:rotateX(0deg);transition:transform 700ms cubic-bezier(.2,.9,.2,1);
+      display:flex;align-items:center;justify-content:center;padding-top:1rem;
+    }
+
+    .seal{
+      width:88px;height:88px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,0.14);
+      transform:translateZ(30px);
+    }
+
+    .letter{
+      position:absolute;left:22px;right:22px;top:38%;bottom:22px;padding:1rem 1.4rem;border-radius:10px;background:rgba(255,255,255,0.92);box-shadow:0 8px 30px rgba(0,0,0,0.06);opacity:0;transform:translateY(18px);transition:all 520ms ease 120ms;overflow:auto;
+      font-size:1.1rem;line-height:1.55;color:#333;text-align:left;
+    }
+
+    .letter h2{margin:0 0 .5rem;font-size:1.5rem}
+    .letter p{margin:.45rem 0}
+
+    .envelope:not(.open) .flap{transform:rotateX(0deg)}
+    .envelope:not(.open) .card-back{transform:translateY(0) rotateX(0)}
+
+    .envelope.open .flap{transform:rotateX(-180deg)}
+    .envelope.open .card-back{transform:translateY(-28px) rotateX(2deg)}
+    .envelope.open .letter{opacity:1;transform:translateY(0)}
+
+    .hint{margin-top:1rem;color:#fffddf;font-size:.95rem;text-align:center;opacity:.95}
+
+    .close-btn{
+      position:absolute;right:14px;top:12px;background:transparent;border:0;font-size:18px;padding:.25rem .6rem;border-radius:8px;color:#333;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.08);
+      transform:translateZ(40px);display:none
+    }
+    .envelope.open .close-btn{display:block}
+
+    @media (max-width:520px){
+      .envelope{height:300px}
+      .letter{top:36%}
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" aria-label="Carta romántica interactiva">
+    <section class="envelope" id="envelope" role="button" tabindex="0" aria-pressed="false" aria-label="Haz clic o presiona enter para abrir la carta">
+      <div class="card-back" aria-hidden="false">
+        <button class="close-btn" id="closeBtn" aria-label="Cerrar carta">✕</button>
+        <div class="flap">
+          <div class="seal">❤</div>
+        </div>
+
+        <div class="letter" id="letter">
+          <h2>Te amo mucho, mi amor ❤</h2>
+          <p>Mi amor,</p>
+          <p>Quise escribirte esta carta porque contigo he sentido cosas que nunca antes había sentido. Tú me das una paz que jamás tuve en una relación. Me encanta que podamos hablar todo con calma, sin peleas, sin gritos, solo con cariño y con la intención de entendernos. Eso para mí vale muchísimo.</p>
+          <p>Y te lo digo con el corazón: nunca tuve una pareja que quisiera darle ese manejo tan bonito y maduro a las cosas. Siempre me tocó chocar con personas que no sabían controlar sus emociones, y por eso ver que tú sí puedes, que eres tan diferente, tan consciente y tan tranquila… lo cambió todo para bien. Sé que incluso en un paseo familiar o en cualquier situación difícil sabrías manejar tus emociones, y eso me da una tranquilidad enorme.</p>
+          <p>Me hace sentir que contigo sí se puede construir algo real y estable. Gracias por tu forma de quererme, por tu ternura, por tu madurez y por hacerme sentir seguro. Eres lo mejor que me ha pasado y cada día me siento más afortunado de tenerte. Te quiero con todo mi corazón.</p>
+          <p style="margin-top:1rem;font-weight:700">— Juan, tu amor por siempre</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="hint">Haz clic en la carta para abrirla.</div>
+  </main>
+
+  <script>
+    const env = document.getElementById('envelope');
+    const closeBtn = document.getElementById('closeBtn');
+
+    function toggleOpen(e){
+      env.classList.toggle('open');
+      const isOpen = env.classList.contains('open');
+      env.setAttribute('aria-pressed', String(isOpen));
+    }
+
+    env.addEventListener('click', (e)=>{
+      if(e.target === closeBtn) return;
+      toggleOpen();
+    });
+
+    closeBtn.addEventListener('click', (e)=>{ e.stopPropagation(); env.classList.remove('open'); env.setAttribute('aria-pressed','false'); });
+
+    env.addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleOpen(); }
+      if(e.key === 'Escape') { env.classList.remove('open'); env.setAttribute('aria-pressed','false'); }
+    });
+  </script>
+</body>
+</html>
